@@ -352,6 +352,8 @@ body>header input{font-size:14px!important}
 
 .rp-pm-forum-topic .rp-meta{margin:0 0 6px}.rp-pm-forum-topic p{-webkit-line-clamp:1}.rp-pm-forum-head{padding:12px 16px}.rp-pm-forum-footer{padding:10px 16px 12px}
 .rp-analyst-research-head{padding:16px 18px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.rp-analyst-research-head h2{font-size:14px;font-weight:700;color:#17243d}.rp-analyst-research-head p{font-size:11px;line-height:1.8;color:#8a98af;margin-top:5px}.rp-analyst-card-grid{padding:16px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}.rp-analyst-card-grid>*{min-width:0;margin:0!important}.rp-analyst-card-grid>.rp-empty{grid-column:1/-1}.rp-analyst-card-grid .rp-analyst-feed-item{padding:16px;border:1px solid #e2eaf6;border-radius:9px;background:#f8faff;display:flex;flex-direction:column}.rp-analyst-card-grid .rp-analyst-feed-item>small{margin-top:auto;padding-top:12px}.rp-analyst-card-grid .rp-analyst-clue{display:flex;flex-direction:column}.rp-analyst-card-grid .rp-analyst-clue .rp-actions{margin-top:auto;padding-top:14px}.rp-analyst-pages{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px 16px;font-size:11px;color:#91a0b7;min-height:42px}.rp-analyst-pages>span .rp-link{margin-left:8px}.rp-analyst-pages .rp-actions{flex-wrap:nowrap}
+.rp-analyst-bottom-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:16px;align-items:start}.rp-analyst-bottom-grid>*{min-width:0}.rp-analyst-card-grid.rp-analyst-ai{grid-template-columns:minmax(0,1fr)}
+@media(max-width:1000px){.rp-analyst-bottom-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1100px){.rp-analyst-card-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.rp-analyst-research-head{padding:14px 14px 0}.rp-analyst-card-grid{padding:14px}.rp-analyst-pages{padding:0 14px 14px;flex-wrap:wrap}}
 @media(min-width:1280px){#mod-pm .rp-workbench-main>.terminal-card{display:flex;flex-direction:column}#mod-pm .rp-workbench-main>.terminal-card>.overflow-x-auto{flex:1;display:flex;flex-direction:column}#mod-pm .rp-workbench-main table{flex:1;height:100%}}
@@ -3235,10 +3237,9 @@ body>header input{font-size:14px!important}
     const parent=$('mod-analyst'),grid=parent.querySelector('.rp-workbench-grid');if(!grid)return;
     const coverage=grid.querySelector('.rp-workbench-main > .terminal-card');
     if(coverage){coverage.classList.add('rp-analyst-coverage');coverage.querySelector('h2').textContent='我的重点覆盖 · 核心假设与复盘';coverage.querySelector('h2').parentElement.querySelector('p')?.remove();}
-    const rail=grid.querySelector('.rp-workbench-rail');
-    if(rail){const forum=document.createElement('section');forum.id='rpAnalystForum';forum.className='terminal-card rounded-xl rp-pm-forum';rail.insertBefore(forum,rail.children[1]||null);}
-    const research=document.createElement('section');research.id='rpAnalystResearch';research.className='terminal-card rounded-xl rp-analyst-research';
-    grid.after(research);renderAnalystUpdates();
+    const bottom=document.createElement('div');bottom.className='rp-analyst-bottom-grid';
+    bottom.innerHTML='<section id="rpAnalystResearch" class="terminal-card rounded-xl rp-analyst-research"></section><section id="rpAnalystForum" class="terminal-card rounded-xl rp-pm-forum"></section>';
+    grid.after(bottom);renderAnalystUpdates();
   }
   function analystClues(){
     const focus=storage.analystFocus,result=[];
@@ -3256,7 +3257,7 @@ body>header input{font-size:14px!important}
     const internal=[...discussions.map(item=>({type:'topic',item})),...documents.map(item=>({type:'document',item}))];
     const external=allItems().filter(k=>k.cat==='sellside'&&focus.includes(k.stock)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
     const ai=analystClues(),sets={internal,external,ai},labels={internal:'内部观点',external:'外部卖方',ai:'AI 推送'};
-    const list=sets[analystView.tab],size=2,pages=Math.max(1,Math.ceil(list.length/size));
+    const list=sets[analystView.tab],size=analystView.tab==='ai'?1:2,pages=Math.max(1,Math.ceil(list.length/size));
     analystView.page=Math.min(analystView.page,pages);
     const visible=list.slice((analystView.page-1)*size,analystView.page*size);
     const tabs=['internal','external','ai'].map(key=>'<button id="rpAnalystTab-'+key+'" role="tab" type="button" data-tab="'+key+'" class="'+(analystView.tab===key?'active':'')+'" aria-selected="'+(analystView.tab===key)+'" aria-controls="rpAnalystCards" tabindex="'+(analystView.tab===key?'0':'-1')+'" onclick="RP.analystFeedTab(this.dataset.tab)" onkeydown="RP.analystFeedKey(event,this.dataset.tab)">'+labels[key]+'<span>'+sets[key].length+'</span></button>').join('');
@@ -3274,11 +3275,11 @@ body>header input{font-size:14px!important}
     }).join('');
     const note=analystView.tab==='ai'?'关联规则演示，沿用原型资料，不代表实时 AI 监测。':'';
     const restore=analystView.tab==='ai'&&storage.analystDismissed.length?'<button class="rp-link" onclick="RP.restoreAnalystClues()">恢复已隐藏线索</button>':'';
-    research.innerHTML='<div class="rp-analyst-research-head"><div><h2>投研观点</h2><p>按重点关注股票筛选 · '+(focus.length?focus.map(E).join('、'):'尚未设置关注股票')+'</p></div>'+btn('管理关注','RP.editAnalystFocus()','star','small')+'</div><div id="rpAnalystTabs" class="rp-tabs rp-pm-tabs" role="tablist" aria-label="研究员观点来源">'+tabs+'</div><div id="rpAnalystCards" class="rp-analyst-card-grid" role="tabpanel" tabindex="0" aria-labelledby="rpAnalystTab-'+analystView.tab+'">'+(cards||empty({internal:'关注范围内暂无内部观点',external:'关注范围内暂无外部资料',ai:'暂无相关线索，可调整关注或恢复已隐藏的线索。'}[analystView.tab]))+'</div><div class="rp-analyst-pages"><span>'+note+restore+'</span>'+(pages>1?'<div class="rp-actions">'+btn('上一页','RP.analystFeedPage(-1)','','small')+tag(analystView.page+' / '+pages)+btn('下一页','RP.analystFeedPage(1)','','small')+'</div>':'')+'</div>';
+    research.innerHTML='<div class="rp-analyst-research-head"><div><h2>投研观点</h2><p>按重点关注股票筛选 · '+(focus.length?focus.map(E).join('、'):'尚未设置关注股票')+'</p></div>'+btn('管理关注','RP.editAnalystFocus()','star','small')+'</div><div id="rpAnalystTabs" class="rp-tabs rp-pm-tabs" role="tablist" aria-label="研究员观点来源">'+tabs+'</div><div id="rpAnalystCards" class="rp-analyst-card-grid rp-analyst-'+analystView.tab+'" role="tabpanel" tabindex="0" aria-labelledby="rpAnalystTab-'+analystView.tab+'">'+(cards||empty({internal:'关注范围内暂无内部观点',external:'关注范围内暂无外部资料',ai:'暂无相关线索，可调整关注或恢复已隐藏的线索。'}[analystView.tab]))+'</div><div class="rp-analyst-pages"><span>'+note+restore+'</span>'+(pages>1?'<div class="rp-actions">'+btn('上一页','RP.analystFeedPage(-1)','','small')+tag(analystView.page+' / '+pages)+btn('下一页','RP.analystFeedPage(1)','','small')+'</div>':'')+'</div>';
   }
   Object.assign(RP,{
     analystFeedTab(tab){if(!['internal','external','ai'].includes(tab))return;analystView.tab=tab;analystView.page=1;renderAnalystUpdates();},
-    analystFeedPage(step){const count={internal:collab.topics.filter(t=>storage.analystFocus.includes(t.stock)).length+allItems().filter(k=>k.cat!=='sellside'&&storage.analystFocus.includes(k.stock)).slice(0,8).length,external:allItems().filter(k=>k.cat==='sellside'&&storage.analystFocus.includes(k.stock)).length,ai:analystClues().length}[analystView.tab];analystView.page=Math.max(1,Math.min(Math.max(1,Math.ceil(count/2)),analystView.page+step));renderAnalystUpdates();},
+    analystFeedPage(step){const count={internal:collab.topics.filter(t=>storage.analystFocus.includes(t.stock)).length+allItems().filter(k=>k.cat!=='sellside'&&storage.analystFocus.includes(k.stock)).slice(0,8).length,external:allItems().filter(k=>k.cat==='sellside'&&storage.analystFocus.includes(k.stock)).length,ai:analystClues().length}[analystView.tab];const size=analystView.tab==='ai'?1:2;analystView.page=Math.max(1,Math.min(Math.max(1,Math.ceil(count/size)),analystView.page+step));renderAnalystUpdates();},
     analystFeedKey(event,key){const keys=['internal','external','ai'];let index=keys.indexOf(key);if(['ArrowRight','ArrowLeft','Home','End'].includes(event.key)){event.preventDefault();index=event.key==='Home'?0:event.key==='End'?2:(index+(event.key==='ArrowRight'?1:2))%3;RP.analystFeedTab(keys[index]);$('rpAnalystTab-'+keys[index]).focus();}},
     editAnalystFocus(){const options=[...new Set(['京东方A','北方华创','拓荆科技','中微公司',...Object.keys(stockCodes)])];modal('管理重点关注股票',`<p class="rp-muted">内部观点流与跨行业线索依据此范围推荐，不使用持仓数据。</p><div class="rp-analyst-focus-options">${options.map((name,i)=>`<label class="rp-check"><input id="rpAnalystFocus${i}" type="checkbox" value="${E(name)}" ${storage.analystFocus.includes(name)?'checked':''}>${E(name)}</label>`).join('')}</div>`,btn('保存关注','RP.saveAnalystFocus()','check','primary'));},
     saveAnalystFocus(){storage.analystFocus=[...$('rpModal').querySelectorAll('.rp-analyst-focus-options input:checked')].map(n=>n.value);persist();closeModal();renderAnalystUpdates();showToast('已更新关注范围与推荐内容');},
