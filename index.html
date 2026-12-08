@@ -747,9 +747,6 @@ body>header input{font-size:14px!important}
         <button type="button" onclick="openNoteModal()" class="px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-medium shadow-sm">
           + 极速发布观点 / 更新假设
         </button>
-        <button type="button" onclick="showToast('已扫描最近1小时企微投研群与路演语音，下方捕获箱已最新')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-blue-200 text-blue-700 text-xs font-medium">
-          ⚡ 刷新企微/语音捕获箱
-        </button>
       </div>
     </div>
 
@@ -780,51 +777,6 @@ body>header input{font-size:14px!important}
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
       <!-- 左侧主区（8列） -->
       <div class="xl:col-span-8 space-y-4 min-w-0">
-
-        <!-- 杀手级减负模块：微信/企微发言自动捕获箱（点击一键入库真实联动全平台！） -->
-        <div class="terminal-card rounded-xl p-4 space-y-3 border-blue-200/80">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-sm font-bold text-slate-900">⚡ 微信 / 企微发言与语音自动捕获箱（彻底免去“再 call 一遍”）</h2>
-              <p class="text-xs text-slate-500 mt-0.5">在内部微信群发完观点后，AI 自动识别标的、提炼 3 条结构化要点并匹配假设，一键确认即可同步全平台</p>
-            </div>
-            <span id="draftRemainBadge" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100">2条待一键确认</span>
-          </div>
-
-          <div id="wechatDraftList" class="space-y-2.5 text-xs">
-            <div class="p-3 rounded-lg bg-blue-50/40 border border-blue-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-1 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">企微 · 电子投研群</span>
-                  <span class="font-bold text-slate-900">识别标的：京东方A (000725.SZ)</span>
-                  <span class="text-slate-400">10:20</span>
-                </div>
-                <p class="text-slate-600 leading-relaxed">
-                  原文：“刚和产业链核实，京东方与华星12月岁修5-7天，行业稼动率已降回77%，55"面板$124筑底稳固，1.18x PB左侧赔率突出” → <strong class="text-blue-800">AI已自动生成结构化点评并准备打点至京东方A K线</strong>
-                </p>
-              </div>
-              <button type="button" onclick="syncDraftToAll(this, 'boe')" class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold shrink-0">
-                一键入库并推送全平台
-              </button>
-            </div>
-
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-1 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 font-semibold">语音转写 · 调研录音</span>
-                  <span class="font-bold text-slate-900">识别标的：北方华创 (002371.SZ)</span>
-                  <span class="text-slate-400">昨日 17:40</span>
-                </div>
-                <p class="text-slate-600 leading-relaxed">
-                  AI已提炼头部晶圆厂二期招标结构纪要（580字），自动更新「年度Capex增速&gt;15%」假设为已验证。
-                </p>
-              </div>
-              <button type="button" onclick="syncDraftToAll(this, 'naura')" class="px-3 py-1.5 rounded-lg border border-blue-600 text-blue-700 hover:bg-blue-50 font-semibold shrink-0 bg-white">
-                一键沉淀至知识库
-              </button>
-            </div>
-          </div>
-        </div>
 
         <!-- 核心激励资产：重点覆盖标的 · 长期逻辑与对错复盘资产库 -->
         <div class="terminal-card rounded-xl overflow-hidden">
@@ -1800,47 +1752,6 @@ body>header input{font-size:14px!important}
       if (t) { t.done = true; renderAnalystTasks(); showToast('已回复基金经理，并自动将沟通结论归档至共享知识库！'); }
     }
 
-    // 微信草稿一键同步至全平台（真实写入 PM推送流 + 知识库 + 个股K线打点！）
-    function syncDraftToAll(btn, key) {
-      btn.disabled = true;
-      btn.textContent = '✓ 已同步全平台';
-      btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold shrink-0';
-      const rem = document.querySelectorAll('#wechatDraftList button:not([disabled])').length;
-      document.getElementById('draftRemainBadge').textContent = rem > 0 ? `${rem}条待一键确认` : '已全部入库';
-
-      if (key === 'boe') {
-        const newId = 'R' + (RESEARCH_PINS.length + 1);
-        RESEARCH_PINS.push({
-          id: newId, date: '2026-12-04', type: 'memo', badge: '微信同步点评', author: '王芳（电子组）',
-          title: '12月大厂岁修5-7天验证控产决心，55"面板$124筑底稳固',
-          summary: '由企微「电子投研群」发言一键捕获入库：京东方与华星12月联合岁修，稼动率稳居77%安全线内，1.18x PB左侧赔率突出。',
-          changes: { rating: '维持 增持', tp: '维持 ¥5.60', eps26: '维持 0.24' },
-          thesisLink: '强化「控产稳价格局」与「PB估值边际」', qa: []
-        });
-        PM_FEED.unshift({
-          stock: '京东方A', code: '000725.SZ', chg: '-3.33%', up: false, clickableStock: true,
-          author: '王芳 · 电子研究组', badge: '刚刚微信同步', badgeCls: 'bg-emerald-100 text-emerald-800', time: '刚刚 · 自动入库',
-          title: '12月大厂岁修5-7天验证控产决心，55"面板$124筑底稳固',
-          bullets: [
-            '<strong>一键同步来源：</strong>企微「电子投研群」发言自动抽取，零重复录入。',
-            '<strong>已自动同步：</strong>已同步打点至京东方A K线（' + newId + '）并归档至共享知识库。'
-          ],
-          meta: '刚刚同步推送给3位持仓PM'
-        });
-        KB_ITEMS.unshift({
-          id: 'K' + (KB_ITEMS.length + 1), cat: 'memo', badge: '微信同步纪要', badgeCls: 'bg-emerald-100 text-emerald-800',
-          stock: '京东方A', code: '000725.SZ', clickableStock: true, author: '王芳（电子组）', date: '2026-12-04',
-          perf: '已自动打点至K线 ' + newId, perfCls: 'text-blue-700',
-          title: '12月京东方与华星岁修5-7天排产核实：稼动率回落至77%',
-          summary: '由研究员工作台企微捕获箱一键入库，同步推送基金经理并关联「控产稳价」核心假设。',
-          stats: '刚刚入库'
-        });
-        showToast('太棒了！已同步打点上 ④ 京东方A K线、推送至 ① 基金经理流、并归档至 ③ 共享知识库！');
-      } else {
-        showToast('北方华创调研录音纪要已自动归档至 ③ 共享知识库！');
-      }
-    }
-
     function setKbCat(cat, btn) {
       state.kbCat = cat;
       document.querySelectorAll('.kb-cat-btn').forEach(b => b.classList.remove('active'));
@@ -2761,20 +2672,10 @@ body>header input{font-size:14px!important}
     };
     const completeTaskBase=completeAnalystTask;
     completeAnalystTask=function(tid){const task=ANALYST_TASKS.find(t=>t.id===tid);if(task?.metricId){go('data');RP.metricUpdate(task.metricId);return;}completeTaskBase(tid);persist();};
-    // 让原工作台发布、捕获入库、催评和派单继续使用同一份业务数据。
-    for(const name of ['syncDraftToAll','submitNewNote','submitTask','nudgeAnalyst','toggleAdopt','submitAnchorQA','voteDebate','submitDebateReply']){
+    // 让原工作台发布、催评和派单继续使用同一份业务数据。
+    for(const name of ['submitNewNote','submitTask','nudgeAnalyst','toggleAdopt','submitAnchorQA','voteDebate','submitDebateReply']){
       const original=window[name];if(typeof original==='function')window[name]=function(...args){const out=original.apply(this,args);persist();return out;};
     }
-    // 原企微第二条纪要原先只显示提示；补齐实际入库与持仓端记录。
-    const syncBase=window.syncDraftToAll;
-    window.syncDraftToAll=function(button,key){
-      const out=syncBase(button,key);
-      if(key!=='boe'){
-        const id='K-voice-'+Date.now();
-        KB_ITEMS.unshift({id,createdAt:Date.now(),cat:'memo',badge:'语音调研纪要',stock:'北方华创',code:'002371.SZ',clickableStock:false,author:'王芳（电子组）',date,title:'晶圆厂二期招标结构纪要：刻蚀与薄膜设备份额跟踪',summary:'来自研究员工作台调研录音样本，整理招标提前、设备份额变化与交付验证事项。',source:'现场交流整理',perf:'来自语音捕获箱',stats:'刚刚入库'});
-        PM_FEED.unshift({stock:'北方华创',code:'002371.SZ',chg:'+4.62%',up:true,clickableStock:false,author:'王芳 · 电子研究组',badge:'语音纪要同步',badgeCls:'bg-blue-100 text-blue-700',time:'刚刚',title:'头部晶圆厂招标结构调研纪要已入库',bullets:['<strong>研究沉淀：</strong>刻蚀与薄膜设备份额及交付验证事项。'],meta:'已同步知识库'});persist();
-      }return out;
-    };
     renderKBList=()=>renderKnowledge();
     switchModule=go;
     handleGlobalSearch=function(q){const v=q.trim().toLowerCase(),drop=$('globalSearchDrop');if(!v){drop.classList.add('hidden');return;}
@@ -3230,7 +3131,7 @@ body>header input{font-size:14px!important}
       const parent=$('mod-'+role),heading=parent.firstElementChild;
       const taskButton=[...heading.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').includes('openTaskModal'));
       const actions=taskButton?.parentElement||heading.lastElementChild;
-      const quickGroup=document.createElement('div');quickGroup.className='rp-quick-group';quickGroup.setAttribute('aria-label','消息、邮件与内部论坛');
+      const quickGroup=document.createElement('div');quickGroup.className='rp-quick-group';quickGroup.setAttribute('aria-label',role==='pm'?'消息与邮件':'消息、邮件与内部论坛');
       for(const kind of ['chat','mail']){
         const node=document.createElement('div');node.id='rpQuick-'+role+'-'+kind;node.className='rp-quick';
         node.addEventListener('pointerenter',event=>{if(event.pointerType==='touch')return;closeQuickWindows();node.classList.add('is-open');node.querySelector('.rp-quick-trigger')?.setAttribute('aria-expanded','true');});
@@ -3238,13 +3139,13 @@ body>header input{font-size:14px!important}
         node.addEventListener('focusout',event=>{if(!node.contains(event.relatedTarget)){node.classList.remove('is-open');node.querySelector('.rp-quick-trigger')?.setAttribute('aria-expanded','false');}});
         quickGroup.append(node);
       }
-      const homeForum=document.createElement('button');homeForum.type='button';homeForum.className='rp-quick-trigger';homeForum.setAttribute('aria-label','内部论坛');homeForum.innerHTML=icon('people')+'<span>内部论坛</span>';homeForum.onclick=()=>RP.openForum();quickGroup.append(homeForum);
+      if(role==='analyst'){const homeForum=document.createElement('button');homeForum.type='button';homeForum.className='rp-quick-trigger';homeForum.setAttribute('aria-label','内部论坛');homeForum.innerHTML=icon('people')+'<span>内部论坛</span>';homeForum.onclick=()=>RP.openForum();quickGroup.append(homeForum);}
       if(taskButton)taskButton.after(quickGroup);else actions.prepend(quickGroup);
       const grid=parent.querySelector(':scope > .grid.items-start');
       if(grid){
         const primary=grid.firstElementChild,feed=primary.lastElementChild;
         // 监控区与右栏同高，观点流作为下一整行，不把辅助摘要拉成长空栏。
-        if(primary.children.length>1){if(role==='analyst'){const capture=primary.firstElementChild;grid.after(capture);capture.classList.add('rp-analyst-capture');}else{feed.classList.add('rp-workbench-feed');grid.after(feed);}}
+        if(primary.children.length>1&&role==='pm'){feed.classList.add('rp-workbench-feed');grid.after(feed);}
         grid.classList.add('rp-workbench-grid');primary.classList.add('rp-workbench-main');grid.querySelector('aside')?.classList.add('rp-workbench-rail');
       }
     }
@@ -3331,8 +3232,6 @@ body>header input{font-size:14px!important}
     const parent=$('mod-analyst'),grid=parent.querySelector('.rp-workbench-grid');if(!grid)return;
     const coverage=grid.querySelector('.rp-workbench-main > .terminal-card');
     if(coverage){coverage.classList.add('rp-analyst-coverage');coverage.querySelector('h2').textContent='我的重点覆盖 · 核心假设与复盘';coverage.querySelector('h2').parentElement.querySelector('p')?.remove();}
-    const capture=parent.querySelector('.rp-analyst-capture');
-    if(capture){capture.querySelector('h2').textContent='企微 / 语音捕获箱';capture.querySelector('h2').parentElement.querySelector('p').textContent='核实采集内容后，确认入库并同步观点与假设。';}
     const news=document.createElement('div');news.className='rp-analyst-news-grid';
     news.innerHTML='<section id="rpAnalystFeed" class="terminal-card rounded-xl rp-analyst-feed"></section><section id="rpAnalystClues" class="terminal-card rounded-xl rp-analyst-clues"></section>';
     grid.after(news);renderAnalystUpdates();
