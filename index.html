@@ -381,6 +381,15 @@ body>header input{font-size:14px!important}
 /* 收藏列表按资料实际高度展示。 */
 #mod-kb.rp-kb-saved-view #kbListContainer>article:last-child{flex:0}
 
+/* 工作台观点按来源独立展示；右栏只保留与关注股票相关的核心分歧。 */
+.rp-source-section{min-width:0}.rp-source-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px;flex-wrap:wrap}.rp-source-section-head h2{font-size:15px;font-weight:700;color:#17243d}.rp-source-section-head p,.rp-source-section-head>span{font-size:11px;color:#8a98af;line-height:1.8}
+.rp-source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}.rp-source-panel{min-width:0;display:flex;flex-direction:column;overflow:hidden}.rp-source-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid #e9eef7}.rp-source-panel-head h3{font-size:14px;font-weight:700;color:#1d3154}.rp-source-panel-head span{font-size:11px;color:#5c79ad;background:#eef4ff;border-radius:5px;padding:2px 7px}.rp-source-panel-list{display:flex;flex-direction:column;gap:12px;padding:16px 18px;min-width:0;flex:1}.rp-pm-internal-list>div{min-width:0}.rp-pm-internal-list>div>ul{max-height:78px;overflow:hidden}
+.rp-source-entry{display:flex;flex-direction:column;gap:9px;padding:13px;background:#f8faff;border:1px solid #e2eaf6;border-radius:9px;min-width:0}.rp-source-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:#90a0b7}.rp-source-title,.rp-source-entry h3{font-size:13px;font-weight:650;line-height:1.7;color:#274267;text-align:left;overflow-wrap:anywhere}.rp-source-title:hover{color:#145dff}.rp-source-entry>p{font-size:11px;line-height:1.8;color:#7788a3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.rp-source-entry>p strong{color:#52698e}.rp-source-foot{margin-top:auto;padding-top:8px;border-top:1px solid #e5ecf7;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.rp-source-foot>span{font-size:10px;color:#95a4b8}.rp-source-foot .rp-link{font-size:11px}.rp-source-panel-footer{padding:0 18px 16px;text-align:right;font-size:11px}
+.rp-core-debates{min-width:0;overflow:hidden}.rp-core-head{padding:15px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}.rp-core-head h2{font-size:14px;font-weight:700;color:#17243d}.rp-core-head span{font-size:10px;color:#8b9ab1}.rp-core-list{display:flex;flex-direction:column;gap:10px;padding:0 16px 16px}.rp-core-item{border:1px solid #e2eaf6;border-radius:9px;background:#f8faff;padding:12px;min-width:0}.rp-core-item h3{font-size:12px;font-weight:650;line-height:1.8;color:#30466c;margin:7px 0}.rp-core-item p{font-size:11px;color:#7788a3;line-height:1.75;margin:5px 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.rp-core-item p strong{color:#445f89}.rp-core-item .rp-link{font-size:11px;margin-top:7px}
+@media(max-width:1400px){.rp-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-source-grid>.rp-source-panel:last-child{grid-column:1/-1}}
+@media(max-width:900px){.rp-source-grid{grid-template-columns:minmax(0,1fr)}.rp-source-grid>.rp-source-panel:last-child{grid-column:auto}}
+@media(max-width:800px){.rp-source-panel-head{padding:14px}.rp-source-panel-list{padding:14px}.rp-source-panel-footer{padding:0 14px 14px}.rp-core-head{padding:14px}.rp-core-list{padding:0 14px 14px}}
+
 </style>
 </head>
 <body class="m-0 p-0 antialiased text-slate-900">
@@ -3127,7 +3136,7 @@ body>header input{font-size:14px!important}
     if(state.activeMod==='equity')renderEquityRight();
   }
   function refreshArchiveBanner(){const node=$('rpArchiveBanner');if(!node)return;const waiting=collab.archives.filter(a=>a.status!=='archived').length,done=collab.archives.filter(a=>a.status==='archived').length;
-    node.innerHTML=`<div class="rp-archive-main"><div class="rp-archive-symbol">${icon('chat')}</div><div><div class="rp-actions"><h2>即时聊天存档</h2>${tag(waiting+' 待确认','amber')}${tag(done+' 已入库','green')}</div><p>线下交流录音、即时聊天、邮件与论坛讨论，统一保留原文与研究脉络。</p><div class="rp-archive-flow">录音 / 聊天采集 <span>›</span> 自动保存草稿 <span>›</span> 转写与纪要 <span>›</span> 确认入库并关联标的</div></div></div><div class="rp-actions">${btn('线下交流录音',"RP.captureMeeting()",'calendar','primary')}${btn('导入聊天',"RP.importConversation()",'upload')}${btn('查看存档',"RP.archives()",'book')}</div>`;
+    node.innerHTML=`<div class="rp-archive-main"><div class="rp-archive-symbol">${icon('chat')}</div><div><div class="rp-actions"><h2>即时聊天存档</h2>${tag(waiting+' 待确认','amber')}${tag(done+' 已入库','green')}</div><p>线下交流录音、即时聊天、邮件与个股讨论，统一保留原文与研究脉络。</p><div class="rp-archive-flow">录音 / 聊天采集 <span>›</span> 自动保存草稿 <span>›</span> 转写与纪要 <span>›</span> 确认入库并关联标的</div></div></div><div class="rp-actions">${btn('线下交流录音',"RP.captureMeeting()",'calendar','primary')}${btn('导入聊天',"RP.importConversation()",'upload')}${btn('查看存档',"RP.archives()",'book')}</div>`;
   }
   function initCollaboration(){
     // 重点股票直接置顶，汇总卡不占用首页空间；保留计数节点供原派单逻辑更新。
@@ -3164,7 +3173,6 @@ body>header input{font-size:14px!important}
     document.addEventListener('click',event=>{if(!event.target.closest('.rp-quick')&&!document.querySelector('.rp-quick:hover'))closeQuickWindows();});
     document.addEventListener('keydown',event=>{if(event.key==='Escape')closeQuickWindows();});
     const kb=$('mod-kb'),banner=document.createElement('section');banner.id='rpArchiveBanner';banner.className='rp-archive-banner';kb.insertBefore(banner,kb.children[1]);
-    const forumButton=document.createElement('button');forumButton.type='button';forumButton.className='rp-btn small';forumButton.textContent='投研论坛';forumButton.onclick=()=>RP.openForum();$('kbSearchInput').parentElement.append(forumButton);
     const filters=kb.querySelector('.kb-cat-btn').parentElement,tab=document.createElement('button');tab.type='button';tab.className='kb-cat-btn seg-btn';tab.textContent='即时聊天存档';tab.onclick=()=>setKbCat('chatArchive',tab);filters.append(tab);
     const baseContact=RP.contact;RP.contact=function(person,kind){if(kind==='chat')return RP.newChat(person);return baseContact(person,kind);};
     const baseGo=go;go=function(mod){baseGo(mod);refreshHub();};RP.go=go;switchModule=go;
@@ -3192,7 +3200,7 @@ body>header input{font-size:14px!important}
     openForum(){modal('投研论坛',collab.topics.map(t=>`<button class="rp-archive-row" onclick="RP.topic('${t.id}')"><div><strong>${E(t.title)}</strong><p class="rp-muted">${E(t.author)} · ${E(t.stock)} · ${t.replies.length} 条回复</p></div>${icon('chat')}</button>`).join(''),btn('发起新议题','RP.newTopic()','plus','primary'));},
     topic(id){const t=collab.topics.find(t=>t.id===id);if(!t)return;modal(t.title,`<div class="rp-meta">${tag(t.stock)}<span>${E(t.author)} · ${E(t.time)}</span></div><p style="white-space:pre-wrap">${E(t.body)}</p><h3 style="font-weight:700;margin:20px 0 12px">讨论回复（${t.replies.length}）</h3>${t.replies.map(r=>`<div class="rp-comment"><div class="rp-row"><strong>${E(r.who)}</strong><span class="rp-muted">${E(r.time)}</span></div><p>${E(r.text)}</p></div>`).join('')}<label class="rp-form-label">补充观点 / 证据<textarea id="rpForumReply" class="rp-textarea" maxlength="5000"></textarea></label>`,btn('沉淀讨论记录',`RP.archiveOrigin('forum','${t.id}')`,'book')+btn('发布本地回复',`RP.replyTopic('${t.id}')`,'chat','primary'));},
     replyTopic(id){const text=$('rpForumReply').value.trim();if(!text){showToast('请输入观点或证据');return;}collab.topics.find(t=>t.id===id).replies.push({who:me(),text,time:nowLabel()});persist();refreshHub();RP.topic(id);},
-    newTopic(){modal('发起论坛议题',`<label class="rp-form-label">议题标题<input id="rpForumTitle" class="rp-input" maxlength="120"></label><label class="rp-form-label">关联标的<select id="rpForumStock" class="rp-select">${optionList([...Object.keys(stockCodes),'行业主题'],'京东方A')}</select></label><label class="rp-form-label">讨论背景与待验证问题<textarea id="rpForumBody" class="rp-textarea" maxlength="10000"></textarea></label>`,btn('发布本地议题','RP.publishTopic()','people','primary'));},
+    newTopic(){modal('发起个股讨论',`<label class="rp-form-label">议题标题<input id="rpForumTitle" class="rp-input" maxlength="120"></label><label class="rp-form-label">关联标的<select id="rpForumStock" class="rp-select">${optionList([...Object.keys(stockCodes),'行业主题'],'京东方A')}</select></label><label class="rp-form-label">讨论背景与待验证问题<textarea id="rpForumBody" class="rp-textarea" maxlength="10000"></textarea></label>`,btn('发布本地议题','RP.publishTopic()','people','primary'));},
     publishTopic(){const title=$('rpForumTitle').value.trim(),body=$('rpForumBody').value.trim();if(!title||!body){showToast('请填写标题和讨论背景');return;}const t={id:uid('forum'),title,body,stock:$('rpForumStock').value,author:me(),time:nowLabel(),replies:[]};collab.topics.unshift(t);persist();refreshHub();RP.topic(t.id);},
     archiveOrigin(kind,id){let a=collab.archives.find(a=>a.originKind===kind&&a.originId===id&&a.status!=='archived');if(!a){let data={};if(kind==='chat'){const c=collab.chats.find(c=>c.id===id);data={title:c.members.join('、')+'的聊天记录',stock:c.stock||'行业主题',participants:c.members.join('、'),source:'即时聊天',transcript:c.messages.map(m=>m.who+'（'+m.time+'）：'+m.text).join('\n')};}else if(kind==='mail'){const m=collab.mails.find(m=>m.id===id);data={title:m.subject,stock:m.stock,participants:m.from+'、'+m.to,source:'邮件',transcript:m.from+' 致 '+m.to+'\n'+m.body};}else{const t=collab.topics.find(t=>t.id===id);data={title:t.title,stock:t.stock,participants:[t.author,...new Set(t.replies.map(r=>r.who))].join('、'),source:'论坛讨论',transcript:t.author+'：'+t.body+'\n'+t.replies.map(r=>r.who+'：'+r.text).join('\n')};}a=archiveEntry({...data,originKind:kind,originId:id});}RP.archiveRecord(a.id);},
     archives(){modal('即时聊天存档 · 收件箱',archiveList(),btn('导入聊天','RP.importConversation()','upload')+btn('线下交流录音','RP.captureMeeting()','calendar','primary'));},
@@ -3354,7 +3362,7 @@ body>header input{font-size:14px!important}
   const marketSeries=new Map();
   function marketStocks(){return marketSeeds.map(s=>({...s,code:stockCodes[s.name]}));}
   function marketStock(name){return marketStocks().find(s=>[s.name,s.code,s.code.split('.')[0]].includes(name));}
-  function marketHoldings(){return people.find(p=>p.id==='zhang').holdings;}
+  function marketHoldings(){return people.find(p=>p.id==='zhang')?.stocks||[];}
   function marketFollowing(){return storage.role==='analyst'?storage.analystFocus:[...new Set([...marketHoldings(),...storage.pmWatch])];}
   function marketIsFollowed(name){return marketFollowing().includes(name);}
   function marketDocs(name){return allItems().filter(k=>k.stock===name).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0));}
@@ -3376,7 +3384,7 @@ body>header input{font-size:14px!important}
   function marketFiltered(){const following=marketFollowing(),q=marketView.query.trim().toLowerCase();return marketStocks().filter(s=>(marketView.scope==='all'||following.includes(s.name))&&(marketView.industry==='全部'||s.industry===marketView.industry)&&(!q||(s.name+s.code+s.sector+people.find(p=>p.id===s.owner).name).toLowerCase().includes(q))).sort((a,b)=>marketView.sort==='change'?b.chg-a.chg:marketView.sort==='name'?a.code.localeCompare(b.code):(following.includes(b.name)-following.includes(a.name))||((following.indexOf(a.name)<0?99:following.indexOf(a.name))-(following.indexOf(b.name)<0?99:following.indexOf(b.name))));}
   function renderMarket(){
     if(marketView.role!==storage.role){marketView.role=storage.role;marketView.scope='mine';marketView.query='';marketView.industry='全部';}
-    $('mod-market').innerHTML=`<div class="rp-heading"><div><h1>行情中心</h1><p class="rp-subtitle">${storage.role==='pm'?'张明 · 重仓与自选股票':'王芳 · 重点关注股票'}</p></div><div class="rp-actions">${tag('模拟行情 · 2026-12-04')}${btn('管理关注','RP.marketManage()','star')}</div></div><div class="rp-market-grid"><section class="rp-card rp-market-list-card"><div class="rp-tabs rp-market-scopes" id="rpMarketScopes"></div><div class="rp-market-filters"><label class="rp-market-search">${icon('search')}<input id="rpMarketQuery" class="rp-input" aria-label="搜索股票" placeholder="搜索名称、代码或研究员" value="${E(marketView.query)}" oninput="RP.marketFilter('query',this.value)"></label><select id="rpMarketIndustry" aria-label="行业筛选" class="rp-select" onchange="RP.marketFilter('industry',this.value)">${optionList(['全部','电子','通信','新能源'],marketView.industry)}</select><select aria-label="股票排序" class="rp-select" onchange="RP.marketFilter('sort',this.value)"><option value="priority" ${marketView.sort==='priority'?'selected':''}>关注优先</option><option value="change" ${marketView.sort==='change'?'selected':''}>涨跌幅排序</option><option value="name" ${marketView.sort==='name'?'selected':''}>股票代码排序</option></select></div><div id="rpMarketRows"></div><div id="rpMarketCaption" class="rp-market-caption"></div></section><aside class="rp-market-rail"><section class="rp-card rp-pad"><div class="rp-row"><h2>关注股票讨论</h2><button class="rp-link" onclick="RP.openForum()">全部</button></div><div id="rpMarketDiscussions"></div></section><section class="rp-card rp-pad"><h2>最近浏览</h2><div id="rpMarketRecent"></div></section></aside></div>`;
+    $('mod-market').innerHTML=`<div class="rp-heading"><div><h1>行情中心</h1><p class="rp-subtitle">${storage.role==='pm'?'张明 · 重仓与自选股票':'王芳 · 重点关注股票'}</p></div><div class="rp-actions">${tag('模拟行情 · 2026-12-04')}${btn('管理关注','RP.marketManage()','star')}</div></div><div class="rp-market-grid"><section class="rp-card rp-market-list-card"><div class="rp-tabs rp-market-scopes" id="rpMarketScopes"></div><div class="rp-market-filters"><label class="rp-market-search">${icon('search')}<input id="rpMarketQuery" class="rp-input" aria-label="搜索股票" placeholder="搜索名称、代码或研究员" value="${E(marketView.query)}" oninput="RP.marketFilter('query',this.value)"></label><select id="rpMarketIndustry" aria-label="行业筛选" class="rp-select" onchange="RP.marketFilter('industry',this.value)">${optionList(['全部','电子','通信','新能源'],marketView.industry)}</select><select aria-label="股票排序" class="rp-select" onchange="RP.marketFilter('sort',this.value)"><option value="priority" ${marketView.sort==='priority'?'selected':''}>关注优先</option><option value="change" ${marketView.sort==='change'?'selected':''}>涨跌幅排序</option><option value="name" ${marketView.sort==='name'?'selected':''}>股票代码排序</option></select></div><div id="rpMarketRows"></div><div id="rpMarketCaption" class="rp-market-caption"></div></section><aside class="rp-market-rail"><section class="rp-card rp-pad"><div class="rp-row"><h2>关注股票讨论</h2></div><div id="rpMarketDiscussions"></div></section><section class="rp-card rp-pad"><h2>最近浏览</h2><div id="rpMarketRecent"></div></section></aside></div>`;
     renderMarketRows();
   }
   function renderMarketRows(){
@@ -3491,6 +3499,77 @@ body>header input{font-size:14px!important}
     quickSave(name){const doc=quickStockDocument(name);if(!doc){showToast('暂无可收藏的研究资料');return;}toggleSavedKnowledge(doc.id);},
     quickNudge(name){const stock=marketStock(name);if(!stock)return;if(pendingStockNudge(name)){showToast('该股票已有待处理催评');return;}const owner=people.find(p=>p.id===stock.owner);ANALYST_TASKS.unshift({id:uid('nudge'),type:'催评提醒',badgeCls:'bg-amber-100 text-amber-800',from:me(),due:'刚刚催评',title:'请补充'+name+'最新研究观点，说明关键假设的变化与待验证事项。',stock:name+' ('+stock.code+')',marketStock:name,quickStock:name,assignee:owner.name,done:false});persist();updateAnalystBadges();renderAnalystTasks();renderPmQuickActions();showToast('已催评'+owner.name+'，并加入研究工作台待办');}
   });
+
+  // 首页保留与股票相关的讨论，将观点来源直接拆成三个可见模块。
+  function sourceEntry(title,meta,summary,action,buttonLabel){
+    return '<article class="rp-source-entry"><div class="rp-source-meta">'+meta+'</div><button class="rp-source-title" type="button" onclick="'+action+'">'+E(title)+'</button><p>'+E(summary)+'</p><div class="rp-source-foot"><button class="rp-link" type="button" onclick="'+action+'">'+buttonLabel+'</button></div></article>';
+  }
+  function sourcePanel(title,count,body,extra){
+    return '<section class="terminal-card rounded-xl rp-source-panel"><div class="rp-source-panel-head"><h3>'+title+'</h3><span>'+count+'</span></div><div class="rp-source-panel-list">'+(body||empty('暂无相关内容'))+'</div>'+(extra||'')+'</section>';
+  }
+  initPmWorkspace=function(){
+    const pm=$('mod-pm'),feed=$('pmFeedList'),card=feed?.parentElement;
+    if(!card)return;
+    const taskList=$('pmSideTasks'),taskCard=taskList?.closest('.terminal-card');
+    const oldSummary=[...pm.querySelectorAll('h2')].find(node=>node.textContent.includes('跨行业线索 & 卖方降噪摘要'))?.closest('.terminal-card');
+    if(taskCard){
+      taskCard.querySelector('h2').textContent='待办 / 派单';
+      const duplicate=[...taskList.children].find(node=>node.textContent.includes('核心分歧热议'));
+      duplicate?.remove();
+    }
+    if(oldSummary){
+      oldSummary.id='rpCoreDebates';
+      oldSummary.className='terminal-card rounded-xl rp-core-debates';
+      taskCard?.before(oldSummary);
+    }
+    const section=document.createElement('section');
+    section.id='rpPmSources';
+    section.className='rp-source-section';
+    section.innerHTML='<div class="rp-source-section-head"><h2>投研观点</h2><span>内部研究、外部卖方与跨行业线索</span></div><div class="rp-source-grid"><section class="terminal-card rounded-xl rp-source-panel"><div class="rp-source-panel-head"><h3>内部观点</h3><span id="rpPmInternalCount"></span></div><div id="pmFeedList" class="rp-source-panel-list rp-pm-internal-list"></div></section><section class="terminal-card rounded-xl rp-source-panel"><div class="rp-source-panel-head"><h3>外部卖方</h3><span id="rpPmExternalCount"></span></div><div id="rpPmExternalList" class="rp-source-panel-list"></div></section><section class="terminal-card rounded-xl rp-source-panel"><div class="rp-source-panel-head"><h3>AI 跨行业线索</h3><span id="rpPmAiCount"></span></div><div id="rpPmAiList" class="rp-source-panel-list"></div></section></div>';
+    card.replaceWith(section);
+    refreshPmWorkspace();
+  };
+  renderPmForum=function(){
+    const box=$('rpCoreDebates');if(!box)return;
+    const focus=new Set(marketFollowing()),topics=collab.topics.filter(t=>focus.has(t.stock)).slice(0,2);
+    box.innerHTML='<div class="rp-core-head"><h2>核心分歧</h2><span>按关注股票筛选</span></div><div class="rp-core-list">'+(topics.map(t=>{
+      const reply=t.replies.at(-1);
+      return '<article class="rp-core-item"><div class="rp-source-meta">'+tag(t.stock)+'<span>'+E(t.author)+' · '+t.replies.length+' 条回复</span></div><h3>'+E(t.title)+'</h3><p><strong>'+E(t.author)+'：</strong>'+E(t.body)+'</p>'+(reply?'<p><strong>'+E(reply.who)+'：</strong>'+E(reply.text)+'</p>':'')+'<button class="rp-link" type="button" onclick="RP.topic(&#39;'+E(t.id)+'&#39;)">查看分歧与证据 →</button></article>';
+    }).join('')||empty('关注股票暂无分歧讨论'))+'</div>';
+  };
+  refreshPmWorkspace=function(){if(!$('rpPmSources'))return;renderPmForum();renderPmFeed();};
+  renderPmFeed=function(){
+    const node=$('pmFeedList');if(!$('rpPmSources')||!node){if(node)pmFeedBase();return;}
+    const internal=pmInternalItems(),external=pmExternalItems(),clues=pmClues();
+    pmFeedBase();
+    const chosen=new Set(internal.slice(0,2));
+    [...node.children].forEach((card,index)=>{if(!chosen.has(PM_FEED[index]))card.remove();});
+    $('rpPmInternalCount').textContent=internal.length+' 条';
+    $('rpPmExternalCount').textContent=external.length+' 条';
+    $('rpPmAiCount').textContent=clues.length+' 条';
+    if(!chosen.size)node.innerHTML=empty('暂无内部观点');
+    $('rpPmExternalList').innerHTML=external.slice(0,2).map(k=>sourceEntry(k.title,tag(k.stock)+'<span>'+E(k.date)+'</span>',k.summary,'RP.document(&#39;'+E(k.id)+'&#39;)','查看来源 →')).join('')||empty('暂无外部卖方资料');
+    $('rpPmAiList').innerHTML=clues.slice(0,2).map(c=>'<article class="rp-source-entry rp-source-ai"><div class="rp-source-meta">'+tag(c.label,'violet')+'</div><h3>'+E(c.title)+'</h3><p><strong>关联原因：</strong>'+E(c.reason)+'</p><p><strong>待核实：</strong>'+E(c.check)+'</p><div class="rp-source-foot"><span>'+E(c.source)+'</span>'+btn('查看来源',c.action,'doc','small')+'</div></article>').join('')||empty('暂无相关跨行业线索');
+  };
+  initAnalystWorkspace=function(){
+    const parent=$('mod-analyst'),grid=parent.querySelector('.rp-workbench-grid');if(!grid)return;
+    const coverage=grid.querySelector('.rp-workbench-main > .terminal-card');
+    if(coverage){coverage.classList.add('rp-analyst-coverage');coverage.querySelector('h2').textContent='我的重点覆盖 · 核心假设与复盘';coverage.querySelector('h2').parentElement.querySelector('p')?.remove();}
+    const bottom=document.createElement('section');bottom.id='rpAnalystResearch';bottom.className='rp-source-section rp-analyst-sources';
+    grid.after(bottom);renderAnalystUpdates();
+  };
+  renderAnalystUpdates=function(){
+    const research=$('rpAnalystResearch');if(!research)return;
+    const focus=storage.analystFocus;
+    const internal=allItems().filter(k=>k.cat!=='sellside'&&focus.includes(k.stock)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+    const external=allItems().filter(k=>k.cat==='sellside'&&focus.includes(k.stock)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+    const clues=analystClues();
+    const internalRows=internal.slice(0,2).map(k=>sourceEntry(k.title,tag(k.stock)+'<span>'+E(k.author)+' · '+E(k.date)+'</span>',k.summary,'RP.document(&#39;'+E(k.id)+'&#39;)','查看资料与来源 →')).join('');
+    const externalRows=external.slice(0,2).map(k=>sourceEntry(k.title,tag(k.stock)+'<span>'+E(k.date)+'</span>',k.summary,'RP.document(&#39;'+E(k.id)+'&#39;)','查看来源 →')).join('');
+    const aiRows=clues.slice(0,2).map(c=>'<article class="rp-source-entry rp-source-ai"><div class="rp-source-meta">'+tag(c.label,'violet')+'</div><h3>'+E(c.title)+'</h3><p><strong>为什么推给我：</strong>'+E(c.reason)+'</p><p><strong>下一步核实：</strong>'+E(c.check)+'</p><div class="rp-source-foot"><span>'+E(c.source)+'</span><div class="rp-actions">'+btn('查看来源',c.action,'doc','small')+btn('暂不相关',"RP.dismissAnalystClue('"+E(c.id)+"')",'','small')+'</div></div></article>').join('');
+    const restore=storage.analystDismissed.length?'<div class="rp-source-panel-footer"><button class="rp-link" type="button" onclick="RP.restoreAnalystClues()">恢复已隐藏线索</button></div>':'';
+    research.innerHTML='<div class="rp-source-section-head"><div><h2>投研观点</h2><p>依据重点关注股票：'+(focus.length?focus.map(E).join('、'):'尚未设置')+'</p></div>'+btn('管理关注','RP.editAnalystFocus()','star','small')+'</div><div class="rp-source-grid">'+sourcePanel('内部观点',internal.length+' 条',internalRows)+sourcePanel('外部卖方',external.length+' 条',externalRows)+sourcePanel('AI 推送',clues.length+' 条',aiRows,restore)+'</div>';
+  };
 
   mount();
   initCollaboration();
