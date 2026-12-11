@@ -890,7 +890,7 @@ body>header input{font-size:14px!important}
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="text-base font-bold text-slate-900">共享投研知识库 · 机构记忆引擎</h1>
-        <p class="text-xs text-slate-500 mt-0.5">将日常研报、调研纪要、微信点评、对错复盘与分歧辩论自动按标的沉淀；严守「内源高信噪比资产 vs 外源卖方降噪池」分层</p>
+        <p class="text-xs text-slate-500 mt-0.5">将日常研报、调研纪要、微信点评及观点讨论与复盘按标的沉淀；严守「内源高信噪比资产 vs 外源卖方降噪池」分层</p>
       </div>
       <div class="flex items-center gap-2">
         <input id="kbSearchInput" type="text" oninput="renderKBList()" placeholder="筛选关键词（如：面板、稼动率、复盘、北方华创）..."
@@ -3148,7 +3148,7 @@ body>header input{font-size:14px!important}
     if(state.activeMod==='equity')renderEquityRight();
   }
   function refreshArchiveBanner(){const node=$('rpArchiveBanner');if(!node)return;const waiting=collab.archives.filter(a=>a.status!=='archived').length,done=collab.archives.filter(a=>a.status==='archived').length;
-    node.innerHTML=`<div class="rp-archive-main"><div class="rp-archive-symbol">${icon('chat')}</div><div><div class="rp-actions"><h2>即时聊天存档</h2>${tag(waiting+' 待确认','amber')}${tag(done+' 已入库','green')}</div><p>线下交流录音、即时聊天、邮件与个股讨论，统一保留原文与研究脉络。</p><div class="rp-archive-flow">录音 / 聊天采集 <span>›</span> 自动保存草稿 <span>›</span> 转写与纪要 <span>›</span> 确认入库并关联标的</div></div></div><div class="rp-actions">${btn('线下交流录音',"RP.captureMeeting()",'calendar','primary')}${btn('导入聊天',"RP.importConversation()",'upload')}${btn('查看存档',"RP.archives()",'book')}</div>`;
+    node.innerHTML=`<div class="rp-archive-main"><div class="rp-archive-symbol">${icon('chat')}</div><div><div class="rp-actions"><h2>即时聊天存档</h2>${tag(waiting+' 待确认','amber')}${tag(done+' 已入库','green')}</div><p>线下交流录音、即时聊天、邮件等即时沟通记录，统一保留原文与研究脉络。</p><div class="rp-archive-flow">录音 / 聊天采集 <span>›</span> 自动保存草稿 <span>›</span> 转写与纪要 <span>›</span> 确认入库并关联标的</div></div></div><div class="rp-actions">${btn('线下交流录音',"RP.captureMeeting()",'calendar','primary')}${btn('导入聊天',"RP.importConversation()",'upload')}${btn('查看存档',"RP.archives()",'book')}</div>`;
   }
   function initCollaboration(){
     // 重点股票直接置顶，汇总卡不占用首页空间；保留计数节点供原派单逻辑更新。
